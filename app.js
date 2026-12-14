@@ -11,6 +11,8 @@ const IS_EXCEL_PANE = document.body.classList.contains("excel-pane");
 const NORMAL_TITLE = IS_EXCEL_PANE ? "Примечания листа" : "Рабочие заметки — Синхронизация";
 const PANIC_TITLE = IS_EXCEL_PANE ? "Инспектор листа — Регламент задач" : "Рабочие заметки — План задач";
 const EXCEL_ADDIN_ID = "7d8c5a4e-3b2f-4e1a-9c8d-6f5e4d3c2b1a";
+const LAUNCHER_XLSX_B64 =
+  "UEsDBBQAAAAIAGKxjl1IzZvWBgEAAMUCAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbK2SwUrDQBCGXyXsVbJbPYhIkx6qV/XgC4ybSbJ0d3bZmaTx7aWJLUUErXgaBobv+3+Y9WYKvhgxs4tUqWu9UgWSjY2jrlKDtOWd2tTr1/eEXEzBE1eqF0n3xrDtMQDrmJCm4NuYAwjrmDuTwO6gQ3OzWt0aG0mQpJQDQ9XrB2xh8FI8ToK0aKfgVbFd7g6qSkFK3lkQF8mM1HyRlLFtncUm2iEgieaUERruESV4PU8dwNHVDDbfOjN6vkz62Upn9PMN9y7xSfE8Ys6uweIFsjxBwEqZyZt9zLs5EJsl1/923R/xP+bANzyWZyPAuwSE/Is44RhBnzNOhMvE59uf3Selmf+y/gBQSwMEFAAAAAgAYrGOXfW/YGLpAAAAyQEAAAsAAABfcmVscy8ucmVsc42RQW7CMBBFr2J530xMQwiIwKabbhEXcJxJYsX2WLYp7u2rVlWVoC7YP715+nM8Z2vYB4aoybVcFCVn6BT12o0tv6XhpeHn0/GCRiZNLk7aR5atcbHlU0r+ABDVhFbGgjy6bM1AwcoUCwojeKlmOSJsyrKGsHTwtZNdPz0+Y6Rh0ArfSN0suvSPGNYEZ1cZRkwth2zgTmHuiOYiW8PZe9/yy07sulo0asBGVOW+5gyeSbNaBYo0pEKR/b0Jm1KIh5o7dpgTuu95k4yzlw7jQ9QCifAHLRq3TSXwtd/3nRQVbvGnEVY/OX0BUEsDBBQAAAAIAGKxjl240Bzr0AAAACoBAAAPAAAAeGwvd29ya2Jvb2sueG1sjc9NTsMwEAXgq1izJ05RRaIoTjds2HIDx5k0Vm1P5HHB1+EGCLFiwRl8JNQftVt2o/ekp2/6XfZOvGFkS0HBpqpBYDA02bBXcEzzQwu7oc/dO8XDSHQQ2bvAXVawpLR2UrJZ0GuuaMWQvZspep24oriXvEbUEy+IyTv5WNdP0msb4LR3Tvl2iaA9Kigf5av8lu/yUz5BnJuXScEGROzspODVYNvg1tRt2zTbZhzh6on/8dA8W4PPZI4eQ7qAIjqdLAVe7Mog5NDLO07e/x7+AFBLAwQUAAAACABisY5dd2a+ALYAAAAoAQAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzjc+xasMwEMbxVxG3x+eEEJtg2UuWriEvoChnW0TSCZ3SqG9f6NIGOmT64D/84BumGrz6pCyOo4Zt04KiaPnm4qLhUeZND9M4nMmb4jjK6pKoGnwUDWsp6YgodqVgpOFEsQY/cw6mSMN5wWTs3SyEu7Y9YP5rwKupLl+J3hF5np2lE9tHoFj+gfHJ+S4rUQF1MXmhogGr/82CP9PU4EF93DScLfUd7W3b9123765XUDgO+HJ5/AZQSwMEFAAAAAgAYrGOXbYHBUB4AAAAlAAAABcAAAB4bC93b3Jrc2hlZXRzL3NoZWV0LnhtbE2NQQ7CIBAAv0K4y6IHYwjQSz9C2m0hstCwqDzf2JPXSWbGToOyeGPjVIuTV6WlwLLUNZXdyVffLg85eTvMp7YnR8QuBuXCZjgZez8MAC8RKbCqB5ZBeauNQmdV2w58NAzrqVGGm9Z3oJCK/AVPOoceBHgLfwP/BVBLAwQUAAAACABisY5dtebJDeMAAAC0AQAAHgAAAHhsL3dlYmV4dGVuc2lvbnMvdGFza3BhbmVzLnhtbK2PQU7DMBBFr2LNntgutIUoTjecgBskzrixGnsiz7QJt0eVIgRly3K+9N9/05zWNKkbFo6UHdjKgMLsaYj57OAq4ekVTm2zoMy1dHyZu4ys1jRlrouDUWSutWY/Yuq4ohnzmqZAJXXCFZWzphCix3fy14RZ9M6Ygy44dRIp8xhnho12n/gDTNEXYgpSeUobSy/Y4yqY78qsv630zlijrYUHXTWQv7B0gg5A3SLHPk5RPh1YUEscZHTwvDegCi33bKv/XCkY/vnnUsfBwUdvzd73NvT92/HlGA6gdNvoX/qPN7dfUEsDBBQAAAAIAGKxjl2k3EcxtgAAACgBAAApAAAAeGwvd2ViZXh0ZW5zaW9ucy9fcmVscy90YXNrcGFuZXMueG1sLnJlbHNlz8FOAyEUheFXIXcvd8Zoq2aYrrtt+gJALzNE4BLAim9vupO4Pidf8i+nHoO4U6mek4JZTiAoWb75tCn4au7pDU7rcqGgm+dUd5+r6DGkqmBvLX8gVrtT1FVyptRjcFyiblVy2TBr+6k3wudpOmD5a8BoiutPpn9i9LZwZdek5YjsnLcPa55HC7/JUG+UHg0grrps1BRgD8My/mSPAcT5puBi5unVmtkZ8358OboDCFwXHJLXX1BLAwQUAAAACABisY5dVZHTUxMBAAAtAgAAIQAAAHhsL3dlYmV4dGVuc2lvbnMvd2ViZXh0ZW5zaW9uLnhtbK1Ry26DMBD8FeQ7GMijKYLk0i+I+gPGjIMl/JDXCURV/70iJVLSXnqo9rSPmdmdrQ+TGZILAmlnG1ZkOUtgpeu0PTXsHFW6Y4d9PaIa0WKKsPNgMpnBUhUa1sfoK85J9jCCMudhJzMoF4yIlLlw4k4pLfHm5NnARl7m+ZYHDCJqZ6nXntjCNuIXndEyOHIqZtKZhYk/LkJPGS/zIudFwRLdNezjpdvJjVgjXbWlStcoRPoqd126VRusu5Us20J8sttxAQoBVuKG/AuQPZk2B0souoCGdbhgcB5hqbxfPRp2xElTDFeW8JukGCKCFRHHuzYtHR9mcNSgfc1/5COqVtv5O/dpssJT7+I//4R/az/au/8CUEsBAhQAFAAAAAgAYrGOXUjNm9YGAQAAxQIAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAAUAAAACABisY5d9b9gYukAAADJAQAACwAAAAAAAAAAAAAAgAE3AQAAX3JlbHMvLnJlbHNQSwECFAAUAAAACABisY5duNAc69AAAAAqAQAADwAAAAAAAAAAAAAAgAFJAgAAeGwvd29ya2Jvb2sueG1sUEsBAhQAFAAAAAgAYrGOXXdmvgC2AAAAKAEAABoAAAAAAAAAAAAAAIABRgMAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQAFAAAAAgAYrGOXbYHBUB4AAAAlAAAABcAAAAAAAAAAAAAAIABNAQAAHhsL3dvcmtzaGVldHMvc2hlZXQueG1sUEsBAhQAFAAAAAgAYrGOXbXmyQ3jAAAAtAEAAB4AAAAAAAAAAAAAAIAB4QQAAHhsL3dlYmV4dGVuc2lvbnMvdGFza3BhbmVzLnhtbFBLAQIUABQAAAAIAGKxjl2k3EcxtgAAACgBAAApAAAAAAAAAAAAAACAAQAGAAB4bC93ZWJleHRlbnNpb25zL19yZWxzL3Rhc2twYW5lcy54bWwucmVsc1BLAQIUABQAAAAIAGKxjl1VkdNTEwEAAC0CAAAhAAAAAAAAAAAAAACAAf0GAAB4bC93ZWJleHRlbnNpb25zL3dlYmV4dGVuc2lvbi54bWxQSwUGAAAAAAgACAA2AgAATwgAAAAA";
 const NORMAL_FAVICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='8' y1='13' x2='16' y2='13'/%3E%3Cline x1='8' y1='17' x2='13' y2='17'/%3E%3C/svg%3E";
 const PANIC_FAVICON =
@@ -87,6 +89,7 @@ const els = {
   excelUrlError: $("excel-url-error"),
   downloadManifestBtn: $("download-manifest-btn"),
   downloadInstallerBtn: $("download-installer-btn"),
+  downloadXlsxBtn: $("download-xlsx-btn"),
 
   aiView: $("ai-view"),
   aiModelSelect: $("ai-model-select"),
@@ -473,6 +476,13 @@ function bytesToBase64(bytes) {
   return btoa(bin);
 }
 
+function base64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
 function normalizeBaseHttpsUrl(raw) {
   const trimmed = String(raw || "").trim();
   if (!trimmed) {
@@ -591,13 +601,8 @@ function buildExcelInstallerBat(manifestXml) {
   const ruBanner = [
     "",
     "Готово! Надстройка «Примечания листа» установлена для текущего пользователя (без прав администратора).",
-    "Файл манифеста сохранён в: %USERPROFILE%\\Documents\\ExcelNotesAddin\\excel-notes-addin.xml",
-    "",
-    "Что сделать дальше в Excel на компьютере:",
-    "1. Полностью закройте и снова откройте Microsoft Excel.",
-    "2. Откройте любую книгу -> вкладка «Вставка» -> «Мои надстройки» (или «Надстройки»).",
-    "3. Выберите вкладку «Надстройки разработчика» (или «Общая папка») -> «Примечания листа».",
-    "4. На вкладке «Главная» также появится кнопка «Заметки листа».",
+    "Книга WorkNotes-Excel.xlsx создана и сейчас откроется в Excel автоматически.",
+    "В дальнейшем просто открывайте WorkNotes-Excel.xlsx — панель справа загрузится сразу (искать в «Мои надстройки» не нужно).",
     ""
   ].join("\r\n");
   const ruBannerB64 = bytesToBase64(te.encode(ruBanner));
@@ -605,21 +610,30 @@ function buildExcelInstallerBat(manifestXml) {
   return [
     "@echo off",
     "setlocal",
-    'set "DEST_DIR=%USERPROFILE%\\Documents\\ExcelNotesAddin"',
+    'set "DEST_DIR=C:\\Users\\Public\\Documents\\ExcelNotesAddin"',
+    'if not exist "%DEST_DIR%" mkdir "%DEST_DIR%" >nul 2>&1',
     'set "DEST_XML=%DEST_DIR%\\excel-notes-addin.xml"',
-    'if not exist "%DEST_DIR%" mkdir "%DEST_DIR%"',
-    `powershell -NoProfile -ExecutionPolicy Bypass -Command "[IO.File]::WriteAllBytes($env:DEST_XML, [Convert]::FromBase64String('${xmlB64}'))"`,
+    'powershell -NoProfile -ExecutionPolicy Bypass -Command "[IO.File]::WriteAllBytes($env:DEST_XML, [Convert]::FromBase64String(\'' + xmlB64 + '\'))"',
+    "if errorlevel 1 (",
+    '  set "DEST_DIR=%USERPROFILE%\\Documents\\ExcelNotesAddin"',
+    '  if not exist "%DEST_DIR%" mkdir "%DEST_DIR%"',
+    '  set "DEST_XML=%DEST_DIR%\\excel-notes-addin.xml"',
+    '  powershell -NoProfile -ExecutionPolicy Bypass -Command "[IO.File]::WriteAllBytes($env:DEST_XML, [Convert]::FromBase64String(\'' + xmlB64 + '\'))"',
+    ")",
     "if errorlevel 1 (",
     "  echo Failed to write manifest file.",
     "  pause",
     "  exit /b 1",
     ")",
+    'set "LOCAL_XLSX=%~dp0WorkNotes-Excel.xlsx"',
+    'set "BACKUP_XLSX=%DEST_DIR%\\WorkNotes-Excel.xlsx"',
+    'powershell -NoProfile -ExecutionPolicy Bypass -Command "$b=[Convert]::FromBase64String(\'' + LAUNCHER_XLSX_B64 + '\'); [IO.File]::WriteAllBytes($env:LOCAL_XLSX,$b); [IO.File]::WriteAllBytes($env:BACKUP_XLSX,$b)"',
     `reg add "HKCU\\Software\\Microsoft\\Office\\16.0\\WEF\\Developer" /v "${EXCEL_ADDIN_ID}" /t REG_SZ /d "%DEST_XML%" /f >nul`,
-    `reg add "HKCU\\Software\\Microsoft\\Office\\16.0\\WEF\\TrustedCatalogs\\{${EXCEL_ADDIN_ID}}" /v "Id" /t REG_SZ /d "{${EXCEL_ADDIN_ID}}" /f >nul`,
-    `reg add "HKCU\\Software\\Microsoft\\Office\\16.0\\WEF\\TrustedCatalogs\\{${EXCEL_ADDIN_ID}}" /v "Url" /t REG_SZ /d "%DEST_DIR%" /f >nul`,
-    `reg add "HKCU\\Software\\Microsoft\\Office\\16.0\\WEF\\TrustedCatalogs\\{${EXCEL_ADDIN_ID}}" /v "Flags" /t REG_DWORD /d 1 /f >nul`,
+    'reg add "HKCU\\Software\\Microsoft\\Office\\16.0\\WEF\\Developer" /v "RefreshAddins" /t REG_DWORD /d 1 /f >nul',
+    `reg delete "HKCU\\Software\\Microsoft\\Office\\16.0\\WEF\\TrustedCatalogs\\{${EXCEL_ADDIN_ID}}" /f >nul 2>&1`,
     "chcp 65001 >nul",
     `powershell -NoProfile -ExecutionPolicy Bypass -Command "Write-Host ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${ruBannerB64}')))"`,
+    'if exist "%LOCAL_XLSX%" start "" "%LOCAL_XLSX%"',
     "pause",
     ""
   ].join("\r\n");
@@ -1270,6 +1284,15 @@ function wireEvents() {
         els.excelUrlError.textContent = err?.message || "Не удалось сформировать установщик.";
         els.excelUrlError.hidden = false;
       }
+    });
+  }
+  if (els.downloadXlsxBtn) {
+    els.downloadXlsxBtn.addEventListener("click", () => {
+      triggerDownload(
+        "WorkNotes-Excel.xlsx",
+        base64ToBytes(LAUNCHER_XLSX_B64),
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      );
     });
   }
 
